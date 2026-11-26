@@ -283,6 +283,26 @@ button{cursor:pointer}
 .guide.e.v{border-left:calc(1px*var(--iz)) dashed #ff1f4b}
 .guide.e.h{border-top:calc(1px*var(--iz)) dashed #ff1f4b}
 .gtag{position:absolute;z-index:46;pointer-events:none;background:#ff1f4b;color:#fff;font:700 calc(11px*var(--iz))/1.4 var(--font);padding:0 calc(5px*var(--iz));border-radius:calc(3px*var(--iz));white-space:nowrap;transform:translate(-50%,-100%)}
+.selbox.multi{z-index:39}
+.gbox{position:absolute;pointer-events:none;z-index:39;border:calc(1px*var(--iz)) dashed var(--sel)}
+.marq{position:absolute;pointer-events:none;z-index:44;border:calc(1px*var(--iz)) solid var(--sel);background:rgba(47,91,234,.08)}
+.gapm{position:absolute;pointer-events:none;z-index:46;background:#ff1f4b}
+.gapm.h{height:calc(1px*var(--iz));transform:translateY(-50%)}
+.gapm.v{width:calc(1px*var(--iz));transform:translateX(-50%)}
+.gapm::before,.gapm::after{content:"";position:absolute;background:#ff1f4b}
+.gapm.h::before,.gapm.h::after{top:calc(-4px*var(--iz));width:calc(1px*var(--iz));height:calc(9px*var(--iz))}
+.gapm.h::before{left:0}.gapm.h::after{right:0}
+.gapm.v::before,.gapm.v::after{left:calc(-4px*var(--iz));height:calc(1px*var(--iz));width:calc(9px*var(--iz))}
+.gapm.v::before{top:0}.gapm.v::after{bottom:0}
+.gnum{position:absolute;z-index:47;pointer-events:none;background:#ff1f4b;color:#fff;font:700 calc(11px*var(--iz))/1.4 var(--font);padding:0 calc(4px*var(--iz));border-radius:calc(3px*var(--iz));white-space:nowrap}
+.gnum.h{transform:translate(-50%,calc(4px*var(--iz)))}
+.gnum.v{transform:translate(calc(5px*var(--iz)),-50%)}
+.gaps{font-size:13px;color:var(--muted);margin:6px 0 0;font-variant-numeric:tabular-nums}
+.icrow{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.icrow .btn{padding:4px 0;display:flex;align-items:center;justify-content:center}
+.icrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.gaprow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.gaprow input{width:72px!important}
 .arrows{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
 .arrows path.a{fill:none;stroke:#2f5bea;stroke-width:2;vector-effect:non-scaling-stroke;opacity:.8}
 
@@ -646,7 +666,20 @@ function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} 
 function load(){ try{ var p = JSON.parse(localStorage.getItem(KEY)); if (valid(p)) return p; }catch(e){} return null; }
 
 function pushHist(){ hist.push(JSON.stringify(S)); if (hist.length>100) hist.shift(); fut = []; }
+function selIds(){
+  if (!U.sel) return [];
+  var f = findEl(U.sel); if (!f) return [];
+  var a = (U.sels||[]).filter(function(id){ var g = findEl(id); return g && g.scr===f.scr; });
+  return (a.length>1 && a.indexOf(U.sel)>=0) ? a : [U.sel];
+}
+function selEls(){ return selIds().map(findEl).filter(Boolean); }
+function bounds(list){
+  var x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+  list.forEach(function(e){ x0=Math.min(x0,e.x); y0=Math.min(y0,e.y); x1=Math.max(x1,e.x+e.w); y1=Math.max(y1,e.y+e.h); });
+  return {x:x0,y:y0,w:x1-x0,h:y1-y0};
+}
 function fixSel(){
+  U.sels = [];
   if (U.sel && !findEl(U.sel)) U.sel = null;
   if (!scrById(U.scr)) U.scr = S.screens[0].id;
 }
@@ -750,14 +783,19 @@ function applyView(){
 }
 function renderBoard(){
   var h = S.screens.map(function(s){
-    var selBox = '', lkBtn = '';
+    var selBox = '', lkBtn = '', ids = selIds(), multi = ids.length>1 && findEl(ids[0]).scr===s;
     var body = s.els.map(function(e){
       var lk = e.locked || s.locked;
+      if (multi){
+        if (ids.indexOf(e.id)>=0) selBox += '<div class="selbox multi'+(lk?' locked':'')+'" style="left:'+e.x+'px;top:'+e.y+'px;width:'+e.w+'px;height:'+e.h+'px"></div>';
+        return elHTML(e,false,s.locked);
+      }
       if (e.id===U.sel) selBox = '<div class="selbox'+(lk?' locked':'')+'" style="left:'+e.x+'px;top:'+e.y+'px;width:'+e.w+'px;height:'+e.h+'px">'+(lk?'':HANDLES)+
         '</div>';
       if (e.id===U.sel && !s.locked) lkBtn = '<button type="button" class="lkb'+(e.locked?' on':'')+'" style="left:'+(e.x+e.w)+'px;top:'+e.y+'px" data-lock="el" title="'+(e.locked?'Unlock':'Lock')+' this component" aria-label="'+(e.locked?'Unlock':'Lock')+' this component">'+(e.locked?LOCK_C:LOCK_O)+'</button>';
       return elHTML(e,false,s.locked);
     }).join('');
+    if (multi){ var gb = bounds(ids.map(function(id){ return findEl(id).el; })); selBox += '<div class="gbox" style="left:'+(gb.x-4/U.z)+'px;top:'+(gb.y-4/U.z)+'px;width:'+(gb.w+8/U.z)+'px;height:'+(gb.h+8/U.z)+'px"></div>'; }
     return '<div class="frame'+(s.id===U.scr?' cur':'')+(s.locked?' slk':'')+'" data-sid="'+s.id+'" style="left:'+s.x+'px;top:'+s.y+'px">'+
       '<div class="ftitle"><span>'+(s.id===startId()?'▶ ':'')+esc(s.name)+'<small>'+s.w+' × '+s.h+(s.locked?' · locked':'')+'</small></span>'+
       '<button type="button" class="flk'+(s.locked?' on':'')+'" data-lock="scr" data-sid="'+s.id+'" title="'+(s.locked?'Unlock':'Lock')+' this screen" aria-label="'+(s.locked?'Unlock':'Lock')+' screen '+esc(s.name)+'">'+(s.locked?LOCK_C:LOCK_O)+'</button></div>'+
@@ -779,8 +817,33 @@ function renderInsp(){
   S.screens.forEach(function(s){ h += '<button class="sbtn'+(s.id===U.scr?' cur':'')+'" data-act="goscr" data-sid="'+s.id+'"><span>'+esc(s.name)+'</span><small>'+(s.locked?'Locked · ':'')+(s.id===startId()?'▶ Start · ':'')+s.els.length+' items</small></button>'; });
   h += '</div><div class="row" style="margin-top:8px"><button class="btn" data-act="addscr">+ Add screen</button></div><hr class="dv">';
 
-  var f = U.sel && findEl(U.sel);
-  if (f){
+  var f = U.sel && findEl(U.sel), mids = selIds();
+  if (mids.length>1){
+    var ms = mids.map(findEl), AL = {"left": "<path d=\"M4 3v18M8 7h12M8 15h7\"/>", "hcen": "<path d=\"M12 3v18M5 7h14M8 15h8\"/>", "right": "<path d=\"M20 3v18M4 7h12M9 15h7\"/>", "top": "<path d=\"M3 4h18M7 8v12M15 8v7\"/>", "vmid": "<path d=\"M3 12h18M7 5v14M15 8v8\"/>", "bottom": "<path d=\"M3 20h18M7 4v12M15 9v7\"/>"};
+    var ib = function(act, key, label){ return '<button class="btn" data-act="'+act+'" title="'+label+'" aria-label="'+label+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+AL[key]+'</svg></button>'; };
+    var gapsOf = function(P,S){ var a = ms.map(function(m){ return m.el; }).sort(function(p,q){ return p[P]-q[P]; }), r = [];
+      for (var i=1;i<a.length;i++) r.push(Math.round(a[i][P]-(a[i-1][P]+a[i-1][S]))); return r; };
+    var gx = gapsOf('x','w'), gy = gapsOf('y','h');
+    var anyLk = ms.some(isLocked), allLk = ms.every(function(m){ return m.el.locked; });
+    h += '<p class="kind">'+mids.length+' components selected</p>'+
+      '<p class="hintt">Shift-click to add or remove one. Shift-drag on an empty part of the screen to box-select.</p>'+
+      (anyLk ? '<p class="hintt">Locked components in the selection stay where they are.</p>' : '')+
+      '<label>Space evenly</label><div class="row">'+
+      '<button class="btn" data-act="distx"'+(mids.length<3?' disabled':'')+'>Across</button>'+
+      '<button class="btn" data-act="disty"'+(mids.length<3?' disabled':'')+'>Down</button></div>'+
+      '<p class="hintt">'+(mids.length<3 ? 'Select three or more to share out the space between the first and last.' : 'Keeps the first and last where they are and makes every gap between them equal.')+'</p>'+
+      '<label for="m-gapv">Set the gap to</label><div class="gaprow"><input type="number" id="m-gapv" min="0" value="'+(U.lastGap==null?16:U.lastGap)+'"> px'+
+      '<button class="btn" data-act="gapx">Across</button><button class="btn" data-act="gapy">Down</button></div>'+
+      ((gx.every(function(v){ return v>=0; }) || gy.every(function(v){ return v>=0; })) ? '<p class="gaps">'+
+        (gx.every(function(v){ return v>=0; }) ? 'Gaps now, across: '+gx.join(' · ')+' px' : '')+
+        (gx.every(function(v){ return v>=0; }) && gy.every(function(v){ return v>=0; }) ? '<br>' : '')+
+        (gy.every(function(v){ return v>=0; }) ? 'Gaps now, down: '+gy.join(' · ')+' px' : '')+'</p>' : '')+
+      '<label>Align</label><div class="icrow">'+ib('al-left','left','Align left edges')+ib('al-hcen','hcen','Align centres')+ib('al-right','right','Align right edges')+
+      ib('al-top','top','Align top edges')+ib('al-vmid','vmid','Align middles')+ib('al-bottom','bottom','Align bottom edges')+'</div>'+
+      '<label>Centre the group on the screen</label><div class="row"><button class="btn" data-act="galignh">Horizontally</button><button class="btn" data-act="galignv">Vertically</button></div>'+
+      '<div class="row" style="margin-top:12px"><button class="btn" data-act="mlock">'+lockIcon(!allLk)+(allLk?'Unlock all':'Lock all')+'</button>'+
+      '<button class="btn danger" data-act="mdel">Delete all</button><button class="btn" data-act="mclear">Deselect</button></div>';
+  } else if (f){
     var e = f.el, def = TYPES[e.type];
     h += '<p class="kind">'+(def.name||def.label)+'</p><div class="row">'+
       '<button class="btn" data-act="dup">Duplicate</button><button class="btn" data-act="front">To front</button>'+
@@ -862,8 +925,23 @@ insp.addEventListener('input', function(ev){
   renderBoard(); save();
   $('b-undo').disabled = false; $('b-redo').disabled = true;
 });
-insp.addEventListener('change', function(ev){ if (ev.target.dataset.f){ histTarget = null; renderInsp(); } });
-insp.addEventListener('focusout', function(){ histTarget = null; });
+/* Rebuild the panel after a change, but never while the user is moving into another field of it
+   (rebuilding then would swallow their click or typing). */
+var inspPending = false;
+function settleInsp(){
+  setTimeout(function(){
+    var a = document.activeElement;
+    if (a && insp.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) inspPending = true;
+    else { inspPending = false; renderInsp(); }
+  }, 0);
+}
+insp.addEventListener('change', function(ev){
+  var t = ev.target; if (!t.dataset.f) return;
+  histTarget = null;
+  if (t.type==='number') return;
+  settleInsp();
+});
+insp.addEventListener('focusout', function(){ histTarget = null; if (inspPending) settleInsp(); });
 insp.addEventListener('click', function(ev){
   var b = ev.target.closest('[data-act]'); if (!b) return;
   var a = b.dataset.act;
@@ -872,7 +950,42 @@ insp.addEventListener('click', function(ev){
 });
 
 /* ---------- Actions ---------- */
+function multiAction(a){
+  var ms = selEls(), free = ms.filter(function(m){ return !isLocked(m); }), els = ms.map(function(m){ return m.el; });
+  if (ms.length<2) return false;
+  var bb = bounds(els), sc = ms[0].scr;
+  var sortBy = function(P){ return ms.slice().sort(function(p,q){ return p.el[P]-q.el[P]; }); };
+  var place = function(m, P, v){ if (!isLocked(m)) m.el[P] = Math.round(v); };
+  if (a==='mclear'){ U.sels = []; U.sel = null; renderAll(); return true; }
+  if (a==='mlock'){ pushHist(); var all = ms.every(function(m){ return m.el.locked; }); ms.forEach(function(m){ if (all) delete m.el.locked; else m.el.locked = true; }); renderAll(); save(); return true; }
+  if (a==='mdel'){ if (!free.length){ toast('All of these are locked'); return true; } pushHist(); free.forEach(function(m){ var i = m.scr.els.indexOf(m.el); if (i>=0) m.scr.els.splice(i,1); });
+    U.sels = []; U.sel = null; renderAll(); save(); return true; }
+  pushHist();
+  if (a==='distx' || a==='disty'){
+    var P = a==='distx'?'x':'y', S = a==='distx'?'w':'h', o = sortBy(P);
+    var span = o[o.length-1].el[P]+o[o.length-1].el[S] - o[0].el[P], sum = o.reduce(function(t,m){ return t+m.el[S]; }, 0);
+    var gap = (span - sum)/(o.length-1), pos = o[0].el[P];
+    if (gap < 0){ toast('They overlap too much to space out. Spread them further apart first.'); hist.pop(); return true; }
+    o.forEach(function(m, i){ if (i>0 && i<o.length-1) place(m, P, pos); pos += m.el[S] + gap; });
+    toast('Gaps set to '+Math.round(gap)+' px');
+  } else if (a==='gapx' || a==='gapy'){
+    var g = parseFloat($('m-gapv').value); if (isNaN(g) || g<0){ toast('Type a gap of 0 or more first'); hist.pop(); return true; }
+    U.lastGap = g;
+    var P2 = a==='gapx'?'x':'y', S2 = a==='gapx'?'w':'h', o2 = sortBy(P2), p2 = o2[0].el[P2];
+    o2.forEach(function(m, i){ if (i>0) place(m, P2, p2); p2 = m.el[P2] + m.el[S2] + g; });
+  } else if (a.indexOf('al-')===0){
+    var k = a.slice(3);
+    ms.forEach(function(m){ var e = m.el;
+      if (k==='left') place(m,'x',bb.x); if (k==='right') place(m,'x',bb.x+bb.w-e.w); if (k==='hcen') place(m,'x',bb.x+bb.w/2-e.w/2);
+      if (k==='top') place(m,'y',bb.y); if (k==='bottom') place(m,'y',bb.y+bb.h-e.h); if (k==='vmid') place(m,'y',bb.y+bb.h/2-e.h/2); });
+  } else if (a==='galignh' || a==='galignv'){
+    var dxg = a==='galignh' ? Math.round((sc.w-bb.w)/2) - bb.x : 0, dyg = a==='galignv' ? Math.round((sc.h-bb.h)/2) - bb.y : 0;
+    free.forEach(function(m){ m.el.x += dxg; m.el.y += dyg; });
+  } else { hist.pop(); return false; }
+  renderAll(); save(); return true;
+}
 function doAction(a){
+  if (selIds().length>1 && multiAction(a)) return;
   var f = U.sel && findEl(U.sel), s = scrById(U.scr), c;
   if (a==='addscr'){
     pushHist();
@@ -916,12 +1029,46 @@ function insetOf(sc){
     if (d && d.device && e.x===0 && e.y===0 && e.w===sc.w && e.h===sc.h) return e.type==='bezelAndroid' ? 10 : 12; }
   return 0;
 }
-function guideSnap(sc, el, nx, ny){
+function spacingSnap(sc, w, h, nx, ny, excl, T){
+  var sibs = sc.els.filter(function(o){
+    if (excl.indexOf(o)>=0 || (TYPES[o.type]||{}).device || o.type==='note') return false;
+    if (o.x<=nx && o.x+o.w>=nx+w && o.y<=ny && o.y+o.h>=ny+h) return false; /* a container behind it */
+    return true;
+  });
+  function axis(P, S, Q, R, pos, size, cpos, csize){
+    /* P/S: position and size keys on this axis; Q/R: the other axis */
+    var row = sibs.filter(function(o){ return o[Q] < cpos+csize && o[Q]+o[R] > cpos; });
+    var L = null, Rt = null;
+    row.forEach(function(o){
+      if (o[P]+o[S] <= pos+T && (!L || o[P]+o[S] > L[P]+L[S])) L = o;
+      if (o[P] >= pos+size-T && (!Rt || o[P] < Rt[P])) Rt = o;
+    });
+    var mid = function(a,b){ var lo = Math.max(a[Q], b[Q]), hi = Math.min(a[Q]+a[R], b[Q]+b[R]); return lo<hi ? (lo+hi)/2 : (a[Q]+a[R]/2 + b[Q]+b[R]/2)/2; };
+    var refs = [], sorted = row.slice().sort(function(a,b){ return a[P]-b[P]; });
+    for (var i=1;i<sorted.length;i++){ var a = sorted[i-1], b = sorted[i], g = b[P]-(a[P]+a[S]); if (g>0.5) refs.push({g:g, a:a[P]+a[S], b:b[P], at:mid(a,b)}); }
+    var cands = [];
+    if (L && Rt){
+      var g0 = (Rt[P]-(L[P]+L[S])-size)/2;
+      if (g0>0.5) cands.push({v:L[P]+L[S]+g0, marks:[{a:L[P]+L[S], b:L[P]+L[S]+g0, nw:1, g:g0},{a:Rt[P]-g0, b:Rt[P], nw:1, g:g0}]});
+    }
+    refs.forEach(function(r){
+      var same = refs.filter(function(q){ return Math.abs(q.g-r.g)<1; }).map(function(q){ return {a:q.a, b:q.b, at:q.at, g:q.g}; });
+      if (L) cands.push({v:L[P]+L[S]+r.g, marks:[{a:L[P]+L[S], b:L[P]+L[S]+r.g, nw:1, g:r.g}].concat(same)});
+      if (Rt) cands.push({v:Rt[P]-r.g-size, marks:[{a:Rt[P]-r.g, b:Rt[P], nw:1, g:r.g}].concat(same)});
+    });
+    var best = null;
+    cands.forEach(function(c){ var d = c.v-pos; if (Math.abs(d)<=T && (!best || Math.abs(d)<Math.abs(best.d))) best = {d:d, marks:c.marks}; });
+    return best;
+  }
+  return {x: axis('x','w','y','h', nx, w, ny, h), y: axis('y','h','x','w', ny, h, nx, w)};
+}
+function guideSnap(sc, el, nx, ny, excl){
+  excl = excl || [el];
   var T = 6/U.z, ins = insetOf(sc);
   var xs = [{v:sc.w/2,c:1},{v:0},{v:sc.w}], ys = [{v:sc.h/2,c:1},{v:0},{v:sc.h}];
   if (ins){ xs.push({v:ins},{v:sc.w-ins}); ys.push({v:ins},{v:sc.h-ins}); }
   sc.els.forEach(function(o){
-    if (o===el || (TYPES[o.type]||{}).device || o.type==='note') return;
+    if (excl.indexOf(o)>=0 || (TYPES[o.type]||{}).device || o.type==='note') return;
     [o.x, o.x+o.w/2, o.x+o.w].forEach(function(v){ xs.push({v:v,o:o}); });
     [o.y, o.y+o.h/2, o.y+o.h].forEach(function(v){ ys.push({v:v,o:o}); });
   });
@@ -936,8 +1083,15 @@ function guideSnap(sc, el, nx, ny){
     return b;
   }
   var bx = best(nx, el.w, xs), by = best(ny, el.h, ys);
+  var sp = spacingSnap(sc, el.w, el.h, nx, ny, excl, T);
+  var useSx = sp.x && (!bx || Math.abs(sp.x.d) <= Math.abs(bx.d) + 0.01);
+  var useSy = sp.y && (!by || Math.abs(sp.y.d) <= Math.abs(by.d) + 0.01);
+  if (useSx) bx = null; if (useSy) by = null;
   var out = {x:null, y:null, lines:[]};
-  var fx = bx ? Math.round(nx+bx.d) : nx, fy = by ? Math.round(ny+by.d) : ny;
+  var fx = bx ? Math.round(nx+bx.d) : useSx ? Math.round(nx+sp.x.d) : nx;
+  var fy = by ? Math.round(ny+by.d) : useSy ? Math.round(ny+sp.y.d) : ny;
+  if (useSx){ out.x = fx; sp.x.marks.forEach(function(m){ out.lines.push({d:'gh', a:m.a+(m.nw?fx-nx-sp.x.d:0), b:m.b+(m.nw?fx-nx-sp.x.d:0), at:m.nw?fy+el.h/2:m.at, g:Math.round(m.g)}); }); }
+  if (useSy){ out.y = fy; sp.y.marks.forEach(function(m){ out.lines.push({d:'gv', a:m.a+(m.nw?fy-ny-sp.y.d:0), b:m.b+(m.nw?fy-ny-sp.y.d:0), at:m.nw?fx+el.w/2:m.at, g:Math.round(m.g)}); }); }
   if (bx){
     out.x = fx;
     var t = bx.t, y1, y2;
@@ -953,16 +1107,22 @@ function guideSnap(sc, el, nx, ny){
   return out;
 }
 function guidesHTML(sc){
-  if (!U.guides || !U.guides.length || U.gscr!==sc.id) return '';
-  var h = '', cv = false, ch = false;
+  var h = '';
+  if (U.marq && U.marq.sid===sc.id){ var m = U.marq; h += '<div class="marq" style="left:'+m.x+'px;top:'+m.y+'px;width:'+m.w+'px;height:'+m.h+'px"></div>'; }
+  if (!U.guides || !U.guides.length || U.gscr!==sc.id) return h;
+  var cv = false, ch = false, seen = {};
   U.guides.forEach(function(g){
+    var key = g.d+':'+Math.round(g.a)+':'+Math.round(g.b)+':'+Math.round(g.at);
+    if (seen[key]) return; seen[key] = 1;
+    if (g.d==='gh'){ h += '<i class="gapm h" style="left:'+g.a+'px;top:'+g.at+'px;width:'+(g.b-g.a)+'px"></i><span class="gnum h" style="left:'+((g.a+g.b)/2)+'px;top:'+g.at+'px">'+g.g+'</span>'; return; }
+    if (g.d==='gv'){ h += '<i class="gapm v" style="top:'+g.a+'px;left:'+g.at+'px;height:'+(g.b-g.a)+'px"></i><span class="gnum v" style="top:'+((g.a+g.b)/2)+'px;left:'+g.at+'px">'+g.g+'</span>'; return; }
     var cls = 'guide '+g.d+(g.c?' c':(g.a===0&&(g.b===sc.w||g.b===sc.h)?'':' e'));
     if (g.d==='v'){ h += '<i class="'+cls+'" style="left:'+g.at+'px;top:'+g.a+'px;height:'+(g.b-g.a)+'px"></i>'; if (g.c) cv = true; }
     else { h += '<i class="'+cls+'" style="top:'+g.at+'px;left:'+g.a+'px;width:'+(g.b-g.a)+'px"></i>'; if (g.c) ch = true; }
   });
   if (cv || ch){
-    var f = findEl(U.sel); if (f){
-      var tx = f.el.x + f.el.w/2, ty = f.el.y - 8/U.z;
+    var sl = selEls().map(function(x){ return x.el; }); if (sl.length){
+      var bb = bounds(sl), tx = bb.x + bb.w/2, ty = bb.y - 8/U.z;
       h += '<span class="gtag" style="left:'+tx+'px;top:'+ty+'px">'+(cv&&ch?'Centred':cv?'Centred horizontally':'Centred vertically')+'</span>';
     }
   }
@@ -1062,16 +1222,33 @@ view.addEventListener('pointerdown', function(ev){
   var base = {sx:ev.clientX, sy:ev.clientY, moved:false};
   if (hd && U.sel){
     var f = findEl(U.sel); base.kind='resize'; base.dir=hd.dataset.d; base.o={x:f.el.x,y:f.el.y,w:f.el.w,h:f.el.h};
+  } else if (en && (ev.shiftKey || ev.ctrlKey || ev.metaKey)){
+    var gm = findEl(en.dataset.id), cur = selIds(), pf = U.sel && findEl(U.sel);
+    if (!pf || pf.scr!==gm.scr){ U.sels = [gm.el.id]; U.sel = gm.el.id; }
+    else if (cur.indexOf(gm.el.id)>=0){ cur = cur.filter(function(id){ return id!==gm.el.id; }); U.sels = cur; U.sel = cur.length ? cur[cur.length-1] : null; }
+    else { U.sels = cur.concat(gm.el.id); U.sel = gm.el.id; }
+    U.scr = gm.scr.id; base.kind='none';
   } else if (en){
-    var g = findEl(en.dataset.id); U.sel = g.el.id; U.scr = g.scr.id;
-    if (isLocked(g)){ base.kind='pan'; base.o={x:U.px,y:U.py}; }
-    else { base.kind='move'; base.o={x:g.el.x,y:g.el.y}; }
+    var g = findEl(en.dataset.id), cur2 = selIds();
+    if (cur2.length>1 && cur2.indexOf(g.el.id)>=0){
+      var mem = cur2.map(findEl);
+      if (mem.some(isLocked)){ base.kind='pan'; base.o={x:U.px,y:U.py}; toast('Some of the selected components are locked'); }
+      else { base.kind='gmove'; base.click = g.el.id; base.orig = mem.map(function(m){ return {el:m.el, x:m.el.x, y:m.el.y}; }); base.bb = bounds(mem.map(function(m){ return m.el; })); base.scr = g.scr; }
+    } else {
+      U.sel = g.el.id; U.sels = [g.el.id]; U.scr = g.scr.id;
+      if (isLocked(g)){ base.kind='pan'; base.o={x:U.px,y:U.py}; }
+      else { base.kind='move'; base.o={x:g.el.x,y:g.el.y}; }
+    }
+  } else if (fr && ev.shiftKey && t.closest('.screen')){
+    var ms = scrById(fr.dataset.sid), p0 = toBoard(ev.clientX, ev.clientY);
+    U.scr = ms.id; U.sel = null; U.sels = [];
+    base.kind = 'marquee'; base.scr = ms; base.p0 = {x:p0.x-ms.x, y:p0.y-ms.y};
   } else if (ft){
     var s = scrById(fr.dataset.sid); U.scr = s.id; U.sel = null;
     if (s.locked){ base.kind='pan'; base.o={x:U.px,y:U.py}; } else { base.kind='screen'; base.o={x:s.x,y:s.y}; }
   } else {
     if (fr) U.scr = fr.dataset.sid;
-    U.sel = null; base.kind='pan'; base.o={x:U.px,y:U.py};
+    U.sel = null; U.sels = []; base.kind='pan'; base.o={x:U.px,y:U.py};
   }
   drag = base;
   if (document.activeElement && insp.contains(document.activeElement)) document.activeElement.blur();
@@ -1090,11 +1267,27 @@ view.addEventListener('pointermove', function(ev){
   if (!drag.moved){
     if (Math.hypot(rx,ry) < 4) return;
     drag.moved = true;
-    if (drag.kind!=='pan') pushHist(); else view.classList.add('panning');
+    if (drag.kind==='pan') view.classList.add('panning');
+    else if (drag.kind!=='marquee' && drag.kind!=='none') pushHist();
   }
+  if (drag.kind==='none') return;
   var dx = rx/U.z, dy = ry/U.z, o = drag.o;
   if (drag.kind==='pan'){ U.px = o.x+rx; U.py = o.y+ry; applyView(); return; }
   if (drag.kind==='screen'){ var s = scrById(U.scr); s.x = snap(o.x+dx); s.y = snap(o.y+dy); }
+  else if (drag.kind==='marquee'){
+    var pb = toBoard(ev.clientX, ev.clientY), ms = drag.scr, q = {x:pb.x-ms.x, y:pb.y-ms.y}, p0 = drag.p0;
+    var m = {sid:ms.id, x:Math.min(p0.x,q.x), y:Math.min(p0.y,q.y), w:Math.abs(q.x-p0.x), h:Math.abs(q.y-p0.y)};
+    U.marq = m;
+    var hit = ms.els.filter(function(e){ return !(TYPES[e.type]||{}).device && e.x < m.x+m.w && e.x+e.w > m.x && e.y < m.y+m.h && e.y+e.h > m.y; }).map(function(e){ return e.id; });
+    U.sels = hit; U.sel = hit.length ? hit[hit.length-1] : null;
+  }
+  else if (drag.kind==='gmove'){
+    var bb = drag.bb, nbx = bb.x+dx, nby = bb.y+dy;
+    var gg = ev.altKey ? null : guideSnap(drag.scr, {w:bb.w, h:bb.h}, nbx, nby, drag.orig.map(function(m){ return m.el; }));
+    var fx2 = gg && gg.x!==null ? gg.x : snap(nbx), fy2 = gg && gg.y!==null ? gg.y : snap(nby);
+    drag.orig.forEach(function(m){ m.el.x = m.x + (fx2-bb.x); m.el.y = m.y + (fy2-bb.y); });
+    U.guides = gg ? gg.lines : []; U.gscr = drag.scr.id;
+  }
   else {
     var f = findEl(U.sel); if (!f) return; var e = f.el;
     if (drag.kind==='move'){
@@ -1123,6 +1316,8 @@ function endPtr(ev){
   var d = drag; drag = null; view.classList.remove('panning');
   var hadGuides = U.guides && U.guides.length; U.guides = [];
   if (hadGuides && !(d.moved && d.kind!=='pan')) renderBoard();
+  if (d.kind==='marquee'){ U.marq = null; renderAll(); return; }
+  if (d.kind==='gmove' && !d.moved){ U.sel = d.click; U.sels = [d.click]; renderAll(); return; }
   if (d.kind==='move'){
     var f = findEl(U.sel);
     if (f && d.moved){
@@ -1236,8 +1431,23 @@ document.addEventListener('keydown', function(ev){
     if (c.link && c.link!=='back' && !scrById(c.link)) delete c.link;
     s.els.push(c); U.sel = c.id; clip = JSON.stringify(c); renderAll(); save(); return;
   }
-  if (ev.key==='Escape'){ U.sel = null; renderAll(); return; }
+  if (ev.key==='Escape'){ U.sel = null; U.sels = []; renderAll(); return; }
+  if (mod && k==='a'){
+    var sa = scrById(U.scr); if (!sa) return; ev.preventDefault();
+    var all = sa.els.filter(function(e){ return !(TYPES[e.type]||{}).device; }).map(function(e){ return e.id; });
+    if (all.length){ U.sels = all; U.sel = all[all.length-1]; renderAll(); } return;
+  }
   if (!f) return;
+  if (selIds().length>1){
+    if (ev.key==='Delete' || ev.key==='Backspace'){ ev.preventDefault(); multiAction('mdel'); }
+    else if (ev.key.indexOf('Arrow')===0){
+      ev.preventDefault(); var mm = selEls().filter(function(m){ return !isLocked(m); }); if (!mm.length) return; pushHist();
+      var st2 = ev.shiftKey ? 8 : 1;
+      mm.forEach(function(m){ if (ev.key==='ArrowLeft') m.el.x -= st2; else if (ev.key==='ArrowRight') m.el.x += st2; else if (ev.key==='ArrowUp') m.el.y -= st2; else m.el.y += st2; });
+      renderAll(); save();
+    }
+    return;
+  }
   if (ev.key==='Delete' || ev.key==='Backspace'){ ev.preventDefault(); doAction('del'); }
   else if (mod && k==='d'){ ev.preventDefault(); doAction('dup'); }
   else if (mod && k==='c'){ clip = JSON.stringify(f.el); }
