@@ -1,111 +1,85 @@
 # Wireboard tutorial: narration script
 
-Each step lists the recording it plays. Steps marked *needs recording* use the browser's voice until an MP3 is added and its file number is set in the step's `rec` field in `tutorial_audio.html`.
-
 ## 01. Get to know the workspace
 
-Recording: audio/01.mp3
-
-Wireboard has three areas. On the left are the components you can add. In the middle is the board, which holds your screens. On the right is the properties panel, where you change whatever you have selected. It opens with one blank screen, and your work saves automatically in this browser.
+Wireboard has three areas. On the left are the components you can add. In the middle is the board, which holds your screens. On the right is the properties panel. The switch at the top of the components lets you show parts for the web, iOS or Android.
 
 ## 02. Drag a component onto the screen
 
-Recording: audio/02.mp3
-
-Press and hold on Nav bar in the components list, drag it onto your screen, and let go. If you prefer, you can simply click a component and it will be added to the middle of the selected screen.
+Press and hold on Nav bar, drag it onto the screen, and let go. A nav bar jumps to the top and stretches across. You can also click a component to add it to the selected screen.
 
 ## 03. Build up the layout
 
-Recording: audio/03.mp3
+Drag in a heading, a text block and a button. Don't worry about lining them up exactly yet. Everything snaps to a small grid, and you can turn that off in the toolbar.
 
-Keep dragging components in to build a simple page: a heading, a text block, a button and an image. Everything snaps to a small grid so it lines up neatly. You can turn snap off in the toolbar if you want to place things freely.
+## 04. Centre things with the red lines
 
-## 04. Edit the text
+Drag the heading towards the middle of the screen. It pulls into place, and a red line shows it's centred. You can also select it and click the Horizontally or Vertically buttons in the properties panel.
 
-Recording: audio/04.mp3
+## 05. Edit the text
 
-Click the button to select it. The properties panel now shows a text box. Replace the wording with Get started, and the button updates as you type. For nav bars, tabs and lists, put each item on its own line.
+Click the button to select it, and replace the wording in the text box with Get started. The button updates as you type.
 
-## 05. Move and resize
+## 06. Move and resize
 
-Recording: audio/05.mp3
+Drag a component to move it, or drag one of the square handles to resize it. You can also type exact numbers into the position and size boxes. If you make a mistake, press Undo.
 
-Drag a component to move it. To resize it, drag one of the small square handles around its edge, or type exact numbers into the position and size boxes. If you make a mistake, press Undo, or Control Z.
+## 07. Select several components
 
-## 06. Add another screen
+Drag three cards into a row. Then hold Shift and drag a box round them on an empty part of the screen. You can also Shift-click each one to add it to the selection.
 
-Recording: audio/06.mp3
+## 08. Space them evenly
 
-In the properties panel, under Screens, click Add screen. A new screen appears to the right of the last one and is selected. You can rename it in the Name box, and click any screen in the list to jump to it.
+With the cards selected, click Across under Space evenly. The first and last stay where they are, and the gaps between them become equal. If you need an exact gap, type it in and click Across or Down.
 
-## 07. Add a phone bezel
+## 09. Match gaps as you drag
 
-Recording: *needs recording*
+Click an empty part of the screen, then drag the middle card a little. When the gaps on each side match, it pulls into place and red markers show the gap size.
 
-Select your new, empty screen. Then click the iOS tab at the top of the components list and click iPhone. The screen resizes to fit the phone frame. Click Fit in the toolbar to see all your screens at once.
+## 10. Add another screen
 
-## 08. Lock the bezel
+Under Screens, click Add screen. A new screen appears to the right and is selected. You can rename it, and click any screen in the list to zoom straight to it.
 
-Recording: audio/08.mp3
+## 11. Choose iOS or Android components
 
-Click the phone frame to select it, then click Lock. Now it cannot be moved, resized or deleted by accident while you build on top of it. Click Unlock whenever you do want to change it.
+At the top of the components, click iOS. The iOS group moves to the top. Click Android if you're designing for Android instead.
 
-## 09. Build inside the phone
+## 12. Add a phone frame
 
-Recording: audio/09.mp3
+With the new screen selected and still empty, click iPhone. The screen resizes to fit the phone frame.
 
-Now drag a heading, an image and an outline button onto the phone screen, just as before. Because the bezel is locked, dragging on the frame itself moves the board instead of the phone.
+## 13. Lock with the padlocks
 
-## 10. Add iOS parts to the phone
+Click the phone frame, then click the padlock beside it. Now it can't be moved or deleted by accident. The padlock next to a screen's name locks the whole screen and everything on it.
 
-Recording: *needs recording*
+## 14. Add the phone bars
 
-In the iOS group, click Status bar, then Title bar, then Tab bar. Each one snaps into the right place inside the phone frame. Select the tab bar and put one tab on each line. You can link each tab to a different screen. On an Android screen, the Android group has Material 3 parts that work the same way.
+Click status bar, large title, search, list and tab bar in turn. Each one snaps into place, with bars at the top or bottom and content stacked underneath.
 
-## 11. Select and line up several components
+## 15. Link a component to another screen
 
-Recording: *needs recording*
+On the first screen, click the Get started button. Open When clicked, go to, and choose Screen 2. A blue arrow appears to show the link.
 
-Hold Shift and click components to select several at once, or hold Shift and drag across an empty part of the screen to box-select them. Properties then shows tools to align them, space them evenly, set an exact gap, or centre the whole group on the screen. Drag any of them to move the group together.
+## 16. Choose the start screen
 
-## 12. Link a component to another screen
+Click an empty part of a screen to select it. Under Preview, click Start the preview from this screen. A small play symbol marks it as the start.
 
-Recording: audio/10.mp3
+## 17. Preview the flow
 
-On the first screen, click the Get started button. In the properties panel, open When clicked, go to, and choose Screen 2. A blue arrow appears on the board to show the link between the two screens.
+Click Preview in the toolbar. Your prototype opens on the start screen. Click the Get started button. If you're not sure what can be clicked, click a blank area and the links flash blue.
 
-## 13. Choose the start screen
+## 18. Click through and come back
 
-Recording: audio/11.mp3
+You're now on Screen 2, just as a user would be. Click Back to return, or Exit preview to go back to editing.
 
-Click an empty part of a screen to select the screen itself. Under Preview, click Start the preview from this screen. A small play symbol marks it as the start. You can change this whenever you like.
+## 19. Switch between light and dark mode
 
-## 14. Preview the flow
+Click Dark mode to switch the tool to dark colours, and Light mode to switch back. Your wireframes stay white either way.
 
-Recording: audio/12.mp3
+## 20. Export screens as images
 
-Click Preview in the toolbar. Your prototype opens on the start screen, without any of the editing tools. Click the Get started button. If you are not sure what can be clicked, click a blank area and the links flash blue.
+Click Project. Under Export screens as images, choose one screen or all of them. You can put the pictures into slides or documents.
 
-## 15. Click through and come back
+## 21. Save a copy and share a prototype
 
-Recording: audio/13.mp3
-
-You are now on Screen 2, just as a user would be. Click Back to return to the previous screen, or Exit preview to go back to editing. Pressing Escape also leaves the preview.
-
-## 16. Switch between light and dark mode
-
-Recording: audio/14.mp3
-
-Click Dark mode in the toolbar to switch the tool to dark colours. The button then says Light mode, so you can switch back. Only the tool changes. Your wireframes stay white.
-
-## 17. Export screens as images
-
-Recording: audio/15.mp3
-
-Click Project in the toolbar. Under Export screens as images, choose Selected screen as PNG for one screen, or All screens for every screen. You can then put them into slides or documents like any other picture.
-
-## 18. Save a copy and share a prototype
-
-Recording: audio/16.mp3
-
-In the same dialog, Download project file saves your work so you can keep it or open it on another computer. Download prototype page makes a single web page with just the clickable preview. Remember, your work only saves in this browser, so download a copy regularly.
+Download project file saves your work so you can keep it or move it to another computer. Download prototype page makes a single web page with the clickable preview. Your work only saves in this browser, so download a copy regularly.

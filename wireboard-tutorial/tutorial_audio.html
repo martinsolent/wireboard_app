@@ -162,7 +162,7 @@ footer .wrap{padding-top:18px;padding-bottom:28px}
 <header class="top">
   <div class="wrap">
     <h1>Wireboard: a step-by-step tutorial</h1>
-    <p class="intro">Build a two-screen wireframe, put one screen in a phone frame with iOS parts, line things up, link the screens together, click through it in preview, then export it for your slides.</p>
+    <p class="intro">Build a web page and a phone screen, line things up with the guides and even spacing, link the two screens, click through it in preview, then export it for your slides.</p>
     <div class="meta"><span id="m-steps"></span><span>About 20 minutes</span><span>No coding needed</span></div>
   </div>
 </header>
@@ -229,25 +229,25 @@ var STEPS = [
  {
   "img": "01-the-workspace.png",
   "title": "Get to know the workspace",
-  "body": "Wireboard has three areas. **Components** on the left are the parts you can add. The tabs at the top, **All**, **Web**, **iOS** and **Android**, filter the list, and each group heading folds open and closed. The **Board** in the middle holds your screens. **Properties** on the right lets you change whatever is selected. The toolbar along the top has Undo, zoom, **Preview** and **Project**. It opens with one blank screen called **Screen 1**.",
+  "body": "Wireboard has three areas. **Components** on the left are the parts you can add. The **Board** in the middle holds your screens, and **Properties** on the right changes whatever is selected. The switch at the top of Components shows parts for **All**, **Web**, **iOS** or **Android**, and each group heading folds open and closed.",
   "callouts": [
    [
     "tip",
     "Your work saves automatically in this browser as you go."
    ]
   ],
-  "alt": "Wireboard with three areas outlined: Components on the left, the Board in the middle showing a blank Screen 1, and Properties on the right.",
-  "say": "Wireboard has three areas. On the left are the components you can add. In the middle is the board, which holds your screens. On the right is the properties panel, where you change whatever you have selected. It opens with one blank screen, and your work saves automatically in this browser.",
+  "alt": "Wireboard with Components on the left, the Board in the middle showing a blank Screen 1, and Properties on the right. The All, Web, iOS and Android switch is highlighted at the top of Components.",
+  "say": "Wireboard has three areas. On the left are the components you can add. In the middle is the board, which holds your screens. On the right is the properties panel. The switch at the top of the components lets you show parts for the web, iOS or Android.",
   "rec": "01"
  },
  {
   "img": "02-drag-a-component.png",
   "title": "Drag a component onto the screen",
-  "body": "Press and hold on **Nav bar** under **Web layout** in the Components list, drag it onto **Screen 1**, and let go. A nav bar always stretches to the full width of the screen.",
+  "body": "Press and hold on **Nav bar** under **Web layout** in the Components list, drag it onto **Screen 1**, and let go. A nav bar jumps to the top of the screen and stretches across it.",
   "callouts": [
    [
     "tip",
-    "You can also just click a component. It is added to the middle of the selected screen."
+    "You can also just click a component to add it to the selected screen."
    ],
    [
     "tip",
@@ -255,31 +255,45 @@ var STEPS = [
    ]
   ],
   "alt": "The Nav bar component being dragged from the Components list onto Screen 1, with a blue Nav bar label following the pointer.",
-  "say": "Press and hold on Nav bar in the components list, drag it onto your screen, and let go. If you prefer, you can simply click a component and it will be added to the middle of the selected screen.",
+  "say": "Press and hold on Nav bar, drag it onto the screen, and let go. A nav bar jumps to the top and stretches across. You can also click a component to add it to the selected screen.",
   "rec": "02"
  },
  {
   "img": "03-build-the-layout.png",
   "title": "Build up the layout",
-  "body": "Drag in a **Heading**, a **Text block**, a **Button** and an **Image** to make a simple page. Components snap to an 8 pixel grid so they line up neatly.",
+  "body": "Drag in a **Heading**, a **Text block** and a **Button**. Don't worry about lining them up exactly yet.",
   "callouts": [
    [
     "tip",
-    "Turn **Snap** off in the toolbar if you want to place things freely."
-   ],
-   [
-    "tip",
-    "Red guide lines appear while you drag to show when an edge or centre lines up with something else, along with the gap in pixels."
+    "Things snap to an 8 pixel grid. Turn **Snap** off in the toolbar to place them freely."
    ]
   ],
-  "alt": "Screen 1 with a nav bar, a page heading, grey text lines, a dark button and an image placeholder with a cross through it.",
-  "say": "Keep dragging components in to build a simple page: a heading, a text block, a button and an image. Everything snaps to a small grid so it lines up neatly. You can turn snap off in the toolbar if you want to place things freely.",
+  "alt": "Screen 1 with a nav bar, a page heading off to the left, grey text lines and a button.",
+  "say": "Drag in a heading, a text block and a button. Don't worry about lining them up exactly yet. Everything snaps to a small grid, and you can turn that off in the toolbar.",
   "rec": "03"
  },
  {
-  "img": "04-edit-the-text.png",
+  "img": "04-centre-with-the-red-lines.png",
+  "title": "Centre things with the red lines",
+  "body": "Drag the heading towards the middle of the screen. It pulls into place, a red line runs through the centre, and a label says **Centred horizontally**. Let go.",
+  "callouts": [
+   [
+    "tip",
+    "Or select it and click **Horizontally** or **Vertically** under **Centre on the screen**."
+   ],
+   [
+    "tip",
+    "Hold Alt while dragging if you don't want things to pull into place."
+   ]
+  ],
+  "alt": "The heading being dragged to the middle of Screen 1. A red vertical line runs down the centre with a Centred horizontally label. The Horizontally button in Properties is highlighted.",
+  "say": "Drag the heading towards the middle of the screen. It pulls into place, and a red line shows it's centred. You can also select it and click the Horizontally or Vertically buttons in the properties panel.",
+  "rec": "04"
+ },
+ {
+  "img": "05-edit-the-text.png",
   "title": "Edit the text",
-  "body": "Click the button on the screen to select it. Properties now shows a **Text** box. Select the wording and type **Get started**. The button updates as you type.",
+  "body": "Click the button to select it. Properties shows a **Text** box. Replace the wording with **Get started** and the button updates as you type.",
   "callouts": [
    [
     "tip",
@@ -287,254 +301,266 @@ var STEPS = [
    ],
    [
     "tip",
-    "For a nav bar, tabs, a list or a side menu, put each item on its own line."
+    "For a nav bar, tabs or a list, put each item on its own line."
    ]
   ],
   "alt": "The button is selected on Screen 1 and the Text box in Properties is highlighted, now reading Get started.",
-  "say": "Click the button to select it. The properties panel now shows a text box. Replace the wording with Get started, and the button updates as you type. For nav bars, tabs and lists, put each item on its own line.",
-  "rec": "04"
+  "say": "Click the button to select it, and replace the wording in the text box with Get started. The button updates as you type.",
+  "rec": "05"
  },
  {
-  "img": "05-move-and-resize.png",
+  "img": "06-move-and-resize.png",
   "title": "Move and resize",
-  "body": "Drag a component to move it. To resize, drag one of the small square handles around its edge. For exact numbers, type them into **X**, **Y**, **W** and **H** in Properties.",
+  "body": "Drag a component to move it. To resize it, drag one of the small square handles around its edge. For exact numbers, type them into **X**, **Y**, **W** and **H**.",
   "callouts": [
    [
     "tip",
     "Arrow keys nudge a selected component by 1 pixel, or 8 with Shift held."
    ],
    [
-    "tip",
-    "Use **Centre on the screen**, **Horizontally** or **Vertically**, in Properties to centre a component exactly."
-   ],
-   [
     "warning",
-    "Made a mistake? Press **Undo** in the toolbar, or Ctrl + Z (Cmd + Z on a Mac)."
+    "Made a mistake? Press **Undo**, or Ctrl + Z (Cmd + Z on a Mac)."
    ]
   ],
-  "alt": "The image placeholder is selected and has been made larger. The bottom-right resize handle is highlighted, along with the X, Y, W and H boxes in Properties.",
-  "say": "Drag a component to move it. To resize it, drag one of the small square handles around its edge, or type exact numbers into the position and size boxes. If you make a mistake, press Undo, or Control Z.",
-  "rec": "05"
- },
- {
-  "img": "06-add-a-screen.png",
-  "title": "Add another screen",
-  "body": "In Properties, under **Screens**, click **+ Add screen**. A new screen appears to the right of the last one and is selected. You can rename it in the **Name** box.",
-  "callouts": [
-   [
-    "tip",
-    "Click a screen's name in the Screens list to jump straight to it on the board."
-   ]
-  ],
-  "alt": "The Add screen button is highlighted in Properties. The Screens list now shows Screen 1 and Screen 2, and the board shows the new empty Screen 2.",
-  "say": "In the properties panel, under Screens, click Add screen. A new screen appears to the right of the last one and is selected. You can rename it in the Name box, and click any screen in the list to jump to it.",
+  "alt": "The text block is selected and has been made wider. The right-hand resize handle is highlighted, along with the X, Y, W and H boxes in Properties.",
+  "say": "Drag a component to move it, or drag one of the square handles to resize it. You can also type exact numbers into the position and size boxes. If you make a mistake, press Undo.",
   "rec": "06"
  },
  {
-  "img": "07-add-a-phone-bezel.png",
-  "title": "Add a phone bezel",
-  "body": "With the new empty screen selected, click the **iOS** tab at the top of Components and click **iPhone**. The screen resizes to fit the phone frame. Click **Fit** in the toolbar to see all your screens.",
+  "img": "07-select-several.png",
+  "title": "Select several components",
+  "body": "Drag three **Cards** into a row. Then hold Shift and drag a box round them on an empty part of the screen. All three are now selected.",
   "callouts": [
    [
     "tip",
-    "There are four bezels. **iPhone**, **iPhone Pro Max** and **iPhone notch** are in the **iOS** group. **Android** is at the top of the **Android** group."
+    "You can also Shift-click each one, or press Ctrl + A (Cmd + A on a Mac) to select everything on the screen."
    ],
    [
     "warning",
-    "Add the bezel while the screen is still empty. On a screen that already has content, the bezel goes behind it but the screen keeps its old size."
+    "Selecting several needs a keyboard, so it won't work on a phone or tablet."
    ]
   ],
-  "alt": "The iPhone component in the iOS group of Components is highlighted. Screen 2 on the board now shows an empty phone outline with a pill-shaped cutout at the top.",
-  "say": "Select your new, empty screen. Then click the iOS tab at the top of the components list and click iPhone. The screen resizes to fit the phone frame. Click Fit in the toolbar to see all your screens at once.",
-  "rec": null
+  "alt": "Three cards in an uneven row on Screen 1, with a blue selection box being dragged round them.",
+  "say": "Drag three cards into a row. Then hold Shift and drag a box round them on an empty part of the screen. You can also Shift-click each one to add it to the selection.",
+  "rec": "07"
  },
  {
-  "img": "08-lock-the-bezel.png",
-  "title": "Lock the bezel",
-  "body": "Click the phone frame to select it, then click the small padlock that appears at its top-right corner, or **Lock** in Properties. Its outline turns dashed and it can no longer be moved, resized or deleted. Click the padlock or **Unlock** when you do want to change it.",
+  "img": "08-space-them-evenly.png",
+  "title": "Space them evenly",
+  "body": "With the cards selected, click **Across** under **Space evenly**. The first and last cards stay put and the gaps between them become equal. Properties shows the gaps, for example **Gaps now, across: 144 · 144 px**.",
   "callouts": [
    [
-    "why",
-    "Locking stops you dragging the frame by accident when you meant to move something sitting on top of it."
+    "tip",
+    "Need an exact gap? Type it into **Set the gap to** and click **Across** or **Down**."
    ],
    [
     "tip",
-    "To lock a whole screen and everything on it, click the padlock next to the screen's name on the board, or **Lock screen** in Properties."
+    "The six **Align** buttons line up the edges or middles of everything selected."
    ]
   ],
-  "alt": "The phone bezel is selected with a dashed outline and a Locked label. The Lock button in Properties now reads Unlock and is highlighted.",
-  "say": "Click the phone frame to select it, then click Lock. Now it cannot be moved, resized or deleted by accident while you build on top of it. Click Unlock whenever you do want to change it.",
+  "alt": "Three cards now evenly spaced. In Properties the Space evenly Across button and the Set the gap to row are highlighted.",
+  "say": "With the cards selected, click Across under Space evenly. The first and last stay where they are, and the gaps between them become equal. If you need an exact gap, type it in and click Across or Down.",
   "rec": "08"
  },
  {
-  "img": "09-build-inside-the-phone.png",
-  "title": "Build inside the phone",
-  "body": "Drag a **Heading**, an **Image** and an **Outline button** onto the phone screen, the same way as before.",
+  "img": "09-equal-gaps-as-you-drag.png",
+  "title": "Match gaps as you drag",
+  "body": "Click an empty part of the screen, then drag the middle card a little. When its gaps match, it pulls into place and red markers show the gap size on each side.",
   "callouts": [
    [
     "tip",
-    "Dragging on the locked bezel moves the whole board instead, so you can still pan around."
+    "This works across and down, and with gaps that already exist elsewhere in the row."
    ]
   ],
-  "alt": "Screen 2 shows the phone bezel containing a page heading, an image placeholder and an outline button.",
-  "say": "Now drag a heading, an image and an outline button onto the phone screen, just as before. Because the bezel is locked, dragging on the frame itself moves the board instead of the phone.",
+  "alt": "The middle card being dragged. Red markers labelled 144 show equal gaps on each side of it.",
+  "say": "Click an empty part of the screen, then drag the middle card a little. When the gaps on each side match, it pulls into place and red markers show the gap size.",
   "rec": "09"
  },
  {
-  "img": null,
-  "rec": null,
-  "title": "Add iOS parts to the phone",
-  "body": "In the **iOS** group, click **Status bar**, then **Title bar**, then **Tab bar**. Each one snaps into place: the status bar at the top, the title bar just below it, and the tab bar near the bottom, inside the phone frame.",
+  "img": "10-add-a-screen.png",
+  "title": "Add another screen",
+  "body": "In Properties, under **Screens**, click **+ Add screen**. A new screen appears to the right and is selected. You can rename it in the **Name** box.",
   "callouts": [
    [
     "tip",
-    "Select the tab bar and type one tab per line in **Items**, up to five. A last tab called **Search** sits in its own circle, as it does in iOS 26."
-   ],
-   [
-    "tip",
-    "Under **Or link each item** you can send each tab to a different screen. The title bar's left and right buttons can be linked the same way."
-   ],
-   [
-    "tip",
-    "On an Android screen, the **Android** group has Material 3 parts instead: status bar, top app bars, nav bar, FAB, chips, snackbar, bottom sheet and dialog."
+    "Click a screen's name in the Screens list to zoom straight to it."
    ]
   ],
-  "alt": "",
-  "say": "In the iOS group, click Status bar, then Title bar, then Tab bar. Each one snaps into the right place inside the phone frame. Select the tab bar and put one tab on each line. You can link each tab to a different screen. On an Android screen, the Android group has Material 3 parts that work the same way."
+  "alt": "The Add screen button is highlighted in Properties. The Screens list now shows Screen 1 and Screen 2, and the board shows the new empty Screen 2.",
+  "say": "Under Screens, click Add screen. A new screen appears to the right and is selected. You can rename it, and click any screen in the list to zoom straight to it.",
+  "rec": "10"
  },
  {
-  "img": null,
-  "rec": null,
-  "title": "Select and line up several components",
-  "body": "Hold **Shift** and click components to select more than one, or hold **Shift** and drag across an empty part of a screen to draw a box around them. Properties then shows tools for the whole group: **Align** edges or centres, **Space evenly** across or down, **Set the gap to** an exact number of pixels, and **Centre the group on the screen**.",
+  "img": "11-choose-ios-or-android.png",
+  "title": "Choose iOS or Android components",
+  "body": "At the top of Components, click **iOS**. The iOS group moves to the top and the Android one is hidden. Click **Android** for Google's Material 3 parts instead.",
   "callouts": [
    [
     "tip",
-    "Drag any selected component to move the whole group together."
-   ],
-   [
-    "tip",
-    "**Space evenly** needs three or more components. It keeps the first and last where they are and makes the gaps between them equal."
-   ],
+    "The iOS parts follow Apple's iOS 26 design, with floating tab and title bars."
+   ]
+  ],
+  "alt": "The All, Web, iOS and Android switch with iOS chosen. The iOS components group is outlined below it.",
+  "say": "At the top of the components, click iOS. The iOS group moves to the top. Click Android if you're designing for Android instead.",
+  "rec": "11"
+ },
+ {
+  "img": "12-add-a-phone-frame.png",
+  "title": "Add a phone frame",
+  "body": "With the new empty screen selected, click **iPhone**. The screen resizes to fit the phone frame.",
+  "callouts": [
    [
     "warning",
-    "**Delete all** removes every selected component. Press **Undo** if you change your mind."
+    "Add the frame while the screen is still empty. On a screen with content already on it, the screen keeps its old size."
    ]
   ],
-  "alt": "",
-  "say": "Hold Shift and click components to select several at once, or hold Shift and drag across an empty part of the screen to box-select them. Properties then shows tools to align them, space them evenly, set an exact gap, or centre the whole group on the screen. Drag any of them to move the group together."
+  "alt": "The iPhone component is highlighted. Screen 2 on the board now shows an empty phone outline with a pill-shaped cut-out at the top.",
+  "say": "With the new screen selected and still empty, click iPhone. The screen resizes to fit the phone frame.",
+  "rec": "12"
  },
  {
-  "img": "10-link-to-another-screen.png",
-  "title": "Link a component to another screen",
-  "body": "On Screen 1, click the **Get started** button. In Properties, open **When clicked, go to** and choose **Screen 2**. A blue arrow appears on the board to show the link.",
+  "img": "13-lock-with-the-padlocks.png",
+  "title": "Lock with the padlocks",
+  "body": "Click the phone frame to select it, then click the padlock that appears beside it. It turns blue and the frame can't be moved, resized or deleted. The padlock next to a screen's name locks the whole screen.",
+  "callouts": [
+   [
+    "why",
+    "Locking stops you dragging the frame by accident when you meant to move something on top of it."
+   ]
+  ],
+  "alt": "The phone frame is selected and its padlock is highlighted in blue. The padlock beside the Screen 2 name is also highlighted.",
+  "say": "Click the phone frame, then click the padlock beside it. Now it can't be moved or deleted by accident. The padlock next to a screen's name locks the whole screen and everything on it.",
+  "rec": "13"
+ },
+ {
+  "img": "14-add-the-phone-bars.png",
+  "title": "Add the phone bars",
+  "body": "Click **Status bar**, **Large title**, **Search**, **List** and **Tab bar** in turn. Each one snaps into the right place: bars to the top or bottom, and content stacked underneath.",
   "callouts": [
    [
     "tip",
-    "For a nav bar, tabs or a list you can link each item to a different screen."
+    "Tab icons are picked from the tab names. Home, Search, Profile, Settings and Saved each get their own icon."
+   ],
+   [
+    "tip",
+    "A last tab called **Search** sits in its own circle, as in iOS 26."
+   ],
+   [
+    "tip",
+    "On an Android screen, the **Android** group has Material 3 parts that work the same way: status bar, top app bars, nav bar, FAB, chips, snackbar, bottom sheet and dialog."
+   ]
+  ],
+  "alt": "The phone screen now has a status bar, a large title, a search field, a list and a floating tab bar. The Status bar and Tab bar components are highlighted.",
+  "say": "Click status bar, large title, search, list and tab bar in turn. Each one snaps into place, with bars at the top or bottom and content stacked underneath.",
+  "rec": "14"
+ },
+ {
+  "img": "15-link-to-another-screen.png",
+  "title": "Link a component to another screen",
+  "body": "On Screen 1, click the **Get started** button. Open **When clicked, go to** and choose **Screen 2**. A blue arrow shows the link.",
+  "callouts": [
+   [
+    "tip",
+    "Tabs, list rows and bar buttons can each link to a different screen."
    ],
    [
     "tip",
     "Choose **Previous screen (back)** to make a back button."
    ]
   ],
-  "alt": "The Get started button on Screen 1 is selected and the When clicked, go to dropdown is set to Screen 2. A blue arrow runs from the button to the phone screen.",
-  "say": "On the first screen, click the Get started button. In the properties panel, open When clicked, go to, and choose Screen 2. A blue arrow appears on the board to show the link between the two screens.",
-  "rec": "10"
+  "alt": "The Get started button on Screen 1 is selected, the When clicked, go to dropdown is set to Screen 2, and a blue arrow runs from the button to the phone screen.",
+  "say": "On the first screen, click the Get started button. Open When clicked, go to, and choose Screen 2. A blue arrow appears to show the link.",
+  "rec": "15"
  },
  {
-  "img": "11-set-the-start-screen.png",
+  "img": "16-set-the-start-screen.png",
   "title": "Choose the start screen",
-  "body": "Click an empty part of a screen to select the screen itself. Under **Preview**, click **Start the preview from this screen**. A ▶ symbol marks the start screen on the board and in the Screens list.",
+  "body": "Click an empty part of a screen to select it. Under **Preview**, click **Start the preview from this screen**. A ▶ symbol marks the start screen.",
   "callouts": [
    [
     "tip",
-    "Until you choose one, the preview starts on the first screen. You can change the start screen at any time."
+    "Until you choose one, the preview starts on the first screen."
    ]
   ],
-  "alt": "Screen 1 is selected. In Properties a label reads Preview starts on this screen, and the screen title on the board has a play symbol in front of it.",
-  "say": "Click an empty part of a screen to select the screen itself. Under Preview, click Start the preview from this screen. A small play symbol marks it as the start. You can change this whenever you like.",
-  "rec": "11"
+  "alt": "Screen 1 is selected. In Properties a label reads Preview starts on this screen, and the screen name on the board has a play symbol before it.",
+  "say": "Click an empty part of a screen to select it. Under Preview, click Start the preview from this screen. A small play symbol marks it as the start.",
+  "rec": "16"
  },
  {
-  "img": "12-preview-the-flow.png",
+  "img": "17-preview-the-flow.png",
   "title": "Preview the flow",
-  "body": "Click **▶ Preview** in the toolbar. Your prototype opens on the start screen, full size, without the editing tools. Click the **Get started** button.",
+  "body": "Click **▶ Preview** in the toolbar. Your prototype opens on the start screen without the editing tools. Click **Get started**.",
   "callouts": [
    [
     "tip",
-    "Not sure what is clickable? Click a blank area and the linked items flash blue."
+    "Not sure what's clickable? Click a blank area and the linked items flash blue."
    ]
   ],
-  "alt": "The preview showing Screen 1 at full size on a dark background, with the Get started button highlighted and the screen name in the top bar.",
-  "say": "Click Preview in the toolbar. Your prototype opens on the start screen, without any of the editing tools. Click the Get started button. If you are not sure what can be clicked, click a blank area and the links flash blue.",
-  "rec": "12"
+  "alt": "The preview showing Screen 1 at full size on a dark background, with the Get started button highlighted.",
+  "say": "Click Preview in the toolbar. Your prototype opens on the start screen. Click the Get started button. If you're not sure what can be clicked, click a blank area and the links flash blue.",
+  "rec": "17"
  },
  {
-  "img": "13-click-through.png",
+  "img": "18-click-through.png",
   "title": "Click through and come back",
-  "body": "You are now on **Screen 2**, as the top bar shows. Click **← Back** to return to the previous screen. Click **✕ Exit preview** to go back to editing.",
+  "body": "You're now on **Screen 2**. Click **← Back** to return, or **✕ Exit preview** to go back to editing.",
   "callouts": [
    [
     "tip",
     "Pressing Esc also leaves the preview."
    ]
   ],
-  "alt": "The preview now shows the phone screen, Screen 2. The Exit preview and Back buttons in the top bar are highlighted.",
-  "say": "You are now on Screen 2, just as a user would be. Click Back to return to the previous screen, or Exit preview to go back to editing. Pressing Escape also leaves the preview.",
-  "rec": "13"
+  "alt": "The preview showing the phone screen, Screen 2. The Exit preview and Back buttons are highlighted.",
+  "say": "You're now on Screen 2, just as a user would be. Click Back to return, or Exit preview to go back to editing.",
+  "rec": "18"
  },
  {
-  "img": "14-light-and-dark-mode.png",
+  "img": "19-light-and-dark-mode.png",
   "title": "Switch between light and dark mode",
-  "body": "Click **Dark mode** in the toolbar. The button then says **Light mode** so you can switch back. Your choice is remembered next time.",
+  "body": "Click **Dark mode** in the toolbar. The button then says **Light mode** so you can switch back. Your choice is remembered.",
   "callouts": [
    [
     "tip",
-    "Only the tool changes colour. The wireframes stay white with dark outlines in both modes."
+    "Only the tool changes colour. The wireframes stay white."
    ]
   ],
-  "alt": "Wireboard in dark mode, with dark panels and board. The Light mode button in the toolbar is highlighted.",
-  "say": "Click Dark mode in the toolbar to switch the tool to dark colours. The button then says Light mode, so you can switch back. Only the tool changes. Your wireframes stay white.",
-  "rec": "14"
+  "alt": "Wireboard in dark mode. The Light mode button in the toolbar is highlighted.",
+  "say": "Click Dark mode to switch the tool to dark colours, and Light mode to switch back. Your wireframes stay white either way.",
+  "rec": "19"
  },
  {
-  "img": "15-export-images.png",
+  "img": "20-export-images.png",
   "title": "Export screens as images",
-  "body": "Click **Project** in the toolbar. Under **Export screens as images**, click **Selected screen as PNG** for one screen, or **All screens as PNGs** for every screen. Insert them into slides or documents like any picture.",
+  "body": "Click **Project**. Under **Export screens as images**, click **Selected screen as PNG** or **All screens as PNGs**. Put them into slides or documents like any picture.",
   "callouts": [
    [
     "tip",
-    "Images are saved at double size so they stay sharp on slides."
-   ],
-   [
-    "tip",
-    "Select the screen you want first, then open Project."
+    "Images are saved at double size so they stay sharp."
    ]
   ],
-  "alt": "The Project dialog is open. The Selected screen as PNG and All screens as PNGs buttons are highlighted.",
-  "say": "Click Project in the toolbar. Under Export screens as images, choose Selected screen as PNG for one screen, or All screens for every screen. You can then put them into slides or documents like any other picture.",
-  "rec": "15"
+  "alt": "The Project dialog with the Selected screen as PNG and All screens as PNGs buttons highlighted.",
+  "say": "Click Project. Under Export screens as images, choose one screen or all of them. You can put the pictures into slides or documents.",
+  "rec": "20"
  },
  {
-  "img": "16-save-and-share.png",
+  "img": "21-save-and-share.png",
   "title": "Save a copy and share a prototype",
-  "body": "In the same dialog, **Download project file** saves your work as a file you can keep or open on another computer, using **Open a project**. **Download prototype page** makes a single web page with just the clickable preview, which anyone can open in a browser.",
+  "body": "**Download project file** saves your work so you can keep it or open it on another computer with **Open a project**. **Download prototype page** makes a single web page with just the clickable preview.",
   "callouts": [
    [
     "warning",
     "Your work is only saved in this browser. Clearing your browsing data deletes it, so download a project file regularly."
    ]
   ],
-  "alt": "The Project dialog with the Save a copy buttons and the Share a prototype buttons highlighted.",
-  "say": "In the same dialog, Download project file saves your work so you can keep it or open it on another computer. Download prototype page makes a single web page with just the clickable preview. Remember, your work only saves in this browser, so download a copy regularly.",
-  "rec": "16"
+  "alt": "The Project dialog with the Save a copy and Share a prototype buttons highlighted.",
+  "say": "Download project file saves your work so you can keep it or move it to another computer. Download prototype page makes a single web page with the clickable preview. Your work only saves in this browser, so download a copy regularly.",
+  "rec": "21"
  }
 ];
 
 (function(){
 'use strict';
-var KEY = 'wireboard-tutorial';
+var KEY = 'wireboard-tutorial-v2';
 var st = {done:{}, cur:0, mode:'one', auto:false, source:'rec', voice:'', rate:1};
 try{ var saved = JSON.parse(localStorage.getItem(KEY)); if (saved) for (var k in saved) st[k] = saved[k]; }catch(e){}
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
