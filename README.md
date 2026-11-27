@@ -8,6 +8,8 @@
 
 [Open the Wireboard prototype app](https://martinsolent.github.io/wireboard_app/)
 
+[Read how I built Wireboard](https://martinsolent.github.io/wireboard_app/article/)
+
 ## Features
 
 ![wireboard app](assets/wireboard.png)
