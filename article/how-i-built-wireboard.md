@@ -1,6 +1,6 @@
 # I needed a simple wireframing tool, so I built one
 
-*How a computing lecturer vibe-coded a browser app for his UX students, without writing the code himself.*
+*How to vibe-code a browser app for students, without writing the code.*
 
 ![Wireboard showing a web page linked to an iPhone screen](../assets/wireboard.png)
 
@@ -30,7 +30,7 @@ What I was after was a focused tool: one that does the job my lesson needs and n
 
 I didn't write any code. I described what I wanted to Claude in plain English, it wrote the app, and I tried it out. When something was missing or wrong, I said so and it changed the app. That loop is what people call vibe coding.
 
-I'm a computing lecturer, so I'm not coming to this cold, but I didn't write the code. Every change below came from a message I typed, or dictated, into the chat. I've quoted those messages as I sent them, lightly tidied where dictation mangled a word, so you can see how ordinary they are.
+Every change below came from a message I typed, or dictated, into the chat. I've quoted those messages as I sent them, lightly tidied where dictation mangled a word, so you can see how ordinary they are.
 
 Here's the whole thing at a glance.
 
@@ -87,7 +87,7 @@ That's my whole message. What I liked here was that Claude noticed it could mean
 
 ## Round 5: getting work out
 
-My students present their designs in slides and write them up in documents. So:
+Students present their designs in slides and write them up in documents. So:
 
 > Is it possible to have the screens downloaded as image files as an export, so they can then be used in presentations or documents?
 
@@ -113,7 +113,15 @@ The lesson here surprised me. Making the video was a test. Seeing the tool from 
 
 I already had a set of saved instructions in Claude for this kind of page. Claude calls these skills. Mine describes how I like a screenshot tutorial built: big readable text, a "mark as done" tick on each step, narration, and accessible colours. Claude followed it.
 
-Claude drove the app itself to take each screenshot, and drew pink outlines and labels around the buttons to click. It wrote the instructions, recorded a narration clip for each step, and let students switch to their own browser's voice if they prefer. The result was a 16-step page that works one step at a time or as one long page, and prints cleanly.
+Claude drove the app itself to take each screenshot, and drew pink outlines and labels around the buttons to click. It then built the rest of the tutorial:
+
+- It wrote the step-by-step instructions.
+- It recorded a narration clip for each step, and students can switch to their own browser's voice if they prefer.
+- It produced a 16-step page that works one step at a time or as one long page and prints cleanly.
+
+### A caveat on annotations
+
+This isn't unique to Claude. AI-drawn annotations such as highlights and arrows are often not very good now, though they will probably improve over time.
 
 That was day one. I had a working tool, a video and a tutorial.
 
@@ -149,7 +157,7 @@ Claude didn't argue that the feature was already there. It agreed it was too hid
 
 ![Before and after: the lock moved from the side panel onto the board](images/lock-before-after.png)
 
-If I, the person who asked for the feature, couldn't find it, my students had no chance. "I can't see that" is a perfectly good bug report.
+If I, the person who asked for the feature, couldn't find it, students would have no chance. "I can't see that" is a perfectly good bug report.
 
 ## Round 10: red lines
 
@@ -190,6 +198,8 @@ The video was re-filmed from scratch at 70 seconds with a new script. The tutori
 One thing went wrong here. The night before, I'd made some text-only edits to the tutorial page in a different chat. When Claude went to publish the new version, it was blocked rather than silently overwriting my changes. It read what I'd changed, found that the new tutorial already covered the same ground with screenshots, and carried over the three tips mine had that its version didn't. Then it told me exactly what it had done.
 
 That's when I really understood why I keep my code on GitHub. Two chats editing the same file is exactly the mess version control is there to prevent. More on that below.
+
+It also shows why being organised matters when you vibe code. You end up downloading files, testing them, and asking Claude for new versions, so it's easy to lose track of which file is current. Claude is just as useful on your phone as on your computer, which is both the good and the bad of it. When I'm out and about, I can pick up a project from my phone and carry on. I sometimes work on the app on the bus, and if you see me there, I'm not doom-scrolling TikTok. I'm fully locked in and being productive. The catch is that this work doesn't all happen in one project. Chats start on different devices, so I have to pull them back together into the main project flow myself.
 
 ## Round 13: into my GitHub repository
 
@@ -237,11 +247,9 @@ The [Pro plan](https://support.claude.com/en/articles/8325606-what-is-the-pro-pl
 - more Claude models
 - the ability to hand off and schedule tasks
 - Claude Code, which is aimed at people working directly with code
-- Claude in Chrome
+- Claude in Chrome, which lets Claude work in your web browser
 
-On that page Pro is $17 a month with an annual subscription ($200 billed up front), or $20 billed monthly, in US dollars. Check the price where you live.
-
-My advice is to start on the free plan with something small. A build like this one, with videos, narrated tutorials and many rounds of screenshots, uses a lot more than a single small tool would. If you find yourself hitting the limit in the middle of a session, that's the point to think about Pro.
+My advice is to start on the free plan with something small. A build like this one, with videos, narrated tutorials and many rounds of screenshots, uses a lot more than a single small tool would. If you find yourself hitting the limit in the middle of a session, that's the point to think about Pro. Prices change, so check the current prices on [Claude's pricing page](https://claude.com/pricing) before you sign up.
 
 ### GitHub
 
@@ -291,7 +299,7 @@ plain. After you build it, tell me what you tested and what you didn't.
 
 Then open it, use it for real, and tell Claude what's missing in your own words.
 
-## What I'd tell another lecturer
+## What I'd tell another teaching Practitioner
 
 I didn't set out to build software. I set out to get a room of students wireframing in the first ten minutes of a session, without anyone stuck on a sign-up page. Wireboard took three working sessions and fourteen messages, and I didn't type a line of code.
 
