@@ -35,6 +35,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 main{max-width:1040px;margin:0 auto;padding:36px 20px 80px}
 main > *{max-width:700px;margin-left:auto;margin-right:auto}
 main > figure, main > .codewrap{max-width:1000px}
+main > .hero{max-width:860px;display:grid;grid-template-columns:auto 1fr;gap:20px 32px;align-items:center;margin-bottom:8px}
+.author{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:17px;text-align:center}
+.author img{width:120px;height:120px;border-radius:50%;border:3px solid var(--line);background:var(--soft);object-fit:cover}
+.author:hover span{text-decoration:underline}
+.htext h1{margin-top:0}
+.htext .dek{margin-bottom:0}
 h1{font-size:clamp(34px,5.4vw,52px);line-height:1.1;margin:10px auto 14px;text-wrap:balance;letter-spacing:-.01em}
 .dek{font-size:22px;color:var(--muted);margin-top:0;margin-bottom:28px}
 h2{font-size:28px;line-height:1.25;margin-top:2.2em;margin-bottom:.5em;text-wrap:balance}
@@ -54,7 +60,7 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:10px;paddi
 .copy:hover{border-color:var(--accent)}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:16px}
 footer .in{max-width:700px;margin:0 auto;padding:22px 20px 40px}
-@media (max-width:600px){ body{font-size:18px} h2{font-size:24px} .dek{font-size:19px} }
+@media (max-width:600px){ main > .hero{grid-template-columns:76px 1fr;gap:16px;align-items:start} .author img{width:76px;height:76px} .author{font-size:14px;gap:6px} body{font-size:18px} h2{font-size:24px} .dek{font-size:19px} }
 @media print{ .top,.copy{display:none} figure,blockquote{break-inside:avoid} }
 </style>
 </head>
@@ -66,8 +72,8 @@ footer .in{max-width:700px;margin:0 auto;padding:22px 20px 40px}
 <a href="https://github.com/martinsolent/wireboard_app">GitHub</a>
 </div></nav>
 <main>
-<h1>I needed a simple wireframing tool, so I built one</h1>
-<p class="dek">How to vibe-code a browser app for students, without writing the code.</p>
+<header class="hero"><a class="author" href="https://github.com/martinsolent"><img src="images/avatar.jpg" alt="" width="120" height="120"><span>Martin Reid</span></a><div class="htext"><h1>I needed a simple wireframing tool, so I built one</h1>
+<p class="dek">How to vibe-code a browser app for students, without writing the code.</p></div></header>
 <figure><img src="../assets/wireboard.png" alt="Wireboard showing a web page linked to an iPhone screen" loading="eager"></figure>
 <figure class="video"><video controls playsinline preload="metadata" poster="images/promo-video.png"><source src="../assets/wireboard-promo.mp4" type="video/mp4">Your browser can't play this video. <a href="../assets/wireboard-promo.mp4">Download the promo video</a>.</video><figcaption>The 70-second Wireboard promo.</figcaption></figure>
 <p>You can <a href="https://martinsolent.github.io/wireboard_app/">open Wireboard</a>, <a href="https://martinsolent.github.io/wireboard_app/wireboard-tutorial/tutorial_audio.html">work through the tutorial</a> or <a href="https://github.com/martinsolent/wireboard_app">look at the code on GitHub</a>. This post is about how it got made, and how you could make something like it for your own teaching.</p>
