@@ -14,7 +14,9 @@
 
 - Create desktop, tablet, and phone-sized screens.
 - Build layouts from components for text, buttons, forms, navigation, lists, cards, tables, phone bezels, and more.
-- Move, resize, duplicate, lock, and edit components on a pannable, zoomable board.
+- Filter components by platform (All, Web, iOS, Android), including iOS 26 and Material 3 phone parts such as status bars, tab bars, app bars, alerts, sheets, and keyboards that snap into place.
+- Move, resize, duplicate, lock, and edit components on a pannable, zoomable board. Lock single components or whole screens.
+- Select several components with Shift-click or a Shift-drag box, then align them, space them evenly, set exact gaps, or centre them on the screen. Red guides show alignment and gaps while you drag.
 - Connect screens with links and hotspots, then preview the flow as a prototype.
 - Undo and redo changes, snap components to a grid, and switch between light and dark themes.
 - Save work automatically in the current browser.
