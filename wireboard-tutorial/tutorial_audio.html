@@ -170,8 +170,8 @@ footer .wrap{padding-top:18px;padding-bottom:28px}
 <div class="controls" role="region" aria-label="Tutorial controls">
   <div class="wrap">
     <div class="seg" role="group" aria-label="View">
-      <button type="button" id="v-one" aria-pressed="true">Step by step</button>
-      <button type="button" id="v-all" aria-pressed="false">Show all</button>
+      <button type="button" id="v-one" aria-pressed="false">Step by step</button>
+      <button type="button" id="v-all" aria-pressed="true">Show all</button>
     </div>
     <div class="prog">
       <div class="bar" aria-hidden="true"><i id="pbar"></i></div>
@@ -205,7 +205,7 @@ footer .wrap{padding-top:18px;padding-bottom:28px}
     <h2>Steps</h2>
     <ol id="toc"></ol>
   </nav>
-  <main id="main" class="mode-one">
+  <main id="main" class="mode-all">
     <div class="steps" id="steps"></div>
     <div class="pager" style="margin-top:18px">
       <button type="button" class="btn" id="prev">← Previous</button>
@@ -561,7 +561,7 @@ var STEPS = [
 (function(){
 'use strict';
 var KEY = 'wireboard-tutorial-v2';
-var st = {done:{}, cur:0, mode:'one', auto:false, source:'rec', voice:'', rate:1};
+var st = {done:{}, cur:0, mode:'all', auto:false, source:'rec', voice:'', rate:1};
 try{ var saved = JSON.parse(localStorage.getItem(KEY)); if (saved) for (var k in saved) st[k] = saved[k]; }catch(e){}
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
 var $ = function(id){ return document.getElementById(id); };
